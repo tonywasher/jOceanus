@@ -126,10 +126,10 @@ public final class GordianCoreAgreementSpecBuilder
                 myAgreements.addAll(listAllKDFs(pKeyPairSpec, GordianAgreementType.KEM));
                 myAgreements.add(new GordianCoreAgreementSpec(pKeyPairSpec, GordianAgreementType.WRAP, GordianAgreementKDF.NONE));
                 break;
-            case MLKEM, FRODO:
+            case MLKEM, FRODO, XWING, HQC, NTRU, NTRUPLUS, NTRUPRIME, SMAUGT:
                 myAgreements.addAll(listAllKDFs(pKeyPairSpec, GordianAgreementType.KEM));
                 break;
-            case NEWHOPE, XWING, SABER, HQC, BIKE, NTRU, NTRUPLUS, NTRUPRIME, SMAUGT, HYBRIDKEM:
+            case NEWHOPE, SABER, BIKE, HYBRIDKEM:
                 myAgreements.add(new GordianCoreAgreementSpec(pKeyPairSpec, GordianAgreementType.KEM, GordianAgreementKDF.NONE));
                 break;
             case EC, SM2, GOST:
