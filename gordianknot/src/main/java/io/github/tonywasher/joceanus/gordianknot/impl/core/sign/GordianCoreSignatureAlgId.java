@@ -440,8 +440,7 @@ public class GordianCoreSignatureAlgId {
     private void addPostQuantumSignatures() {
         /* Add LMS signatures */
         final GordianSignatureSpecBuilder mySigBuilder = GordianCoreSignatureSpecBuilder.newInstance();
-        addToMaps(mySigBuilder.lms(),
-                new AlgorithmIdentifier(PKCSObjectIdentifiers.id_alg_hss_lms_hashsig, DERNull.INSTANCE));
+        addToMaps(mySigBuilder.lms(), new AlgorithmIdentifier(PKCSObjectIdentifiers.id_alg_hss_lms_hashsig));
 
         /* Add XMSS signatures */
         addXMSSSignatures();
@@ -473,8 +472,7 @@ public class GordianCoreSignatureAlgId {
         final GordianSignatureSpecBuilder myBuilder = GordianCoreSignatureSpecBuilder.newInstance();
         for (GordianCoreKeyPairIdSpec<?> mySpec : pSubSpecs) {
             final GordianSignatureSpec mySigSpec = myBuilder.withKeyPairType(mySpec.getKeyPairType()).build();
-            addToMaps(mySigSpec, mySpec.getSpec(),
-                    new AlgorithmIdentifier(mySpec.getIdentifier(), DERNull.INSTANCE));
+            addToMaps(mySigSpec, mySpec.getSpec(), new AlgorithmIdentifier(mySpec.getIdentifier()));
         }
     }
 
@@ -485,9 +483,8 @@ public class GordianCoreSignatureAlgId {
         final GordianSignatureSpecBuilder myBuilder = GordianCoreSignatureSpecBuilder.newInstance();
         for (GordianCoreMLDSASpec mySpec : GordianCoreMLDSASpec.values()) {
             addToMaps(myBuilder.mlDSA(), mySpec.getSpec(),
-                    new AlgorithmIdentifier(mySpec.getIdentifier(), DERNull.INSTANCE));
-            addToMaps(myBuilder.mlDSAph(), mySpec.getSpec(),
-                    new AlgorithmIdentifier(mySpec.getPreHashIdentifier(), DERNull.INSTANCE));
+                    new AlgorithmIdentifier(mySpec.getIdentifier()));
+            addToMaps(myBuilder.mlDSAph(), mySpec.getSpec(), new AlgorithmIdentifier(mySpec.getPreHashIdentifier()));
         }
     }
 
@@ -498,9 +495,8 @@ public class GordianCoreSignatureAlgId {
         final GordianSignatureSpecBuilder myBuilder = GordianCoreSignatureSpecBuilder.newInstance();
         for (GordianCoreSLHDSASpec mySpec : GordianCoreSLHDSASpec.values()) {
             addToMaps(myBuilder.slhDSA(), mySpec.getSpec(),
-                    new AlgorithmIdentifier(mySpec.getIdentifier(), DERNull.INSTANCE));
-            addToMaps(myBuilder.slhDSAph(), mySpec.getSpec(),
-                    new AlgorithmIdentifier(mySpec.getPreHashIdentifier(), DERNull.INSTANCE));
+                    new AlgorithmIdentifier(mySpec.getIdentifier()));
+            addToMaps(myBuilder.slhDSAph(), mySpec.getSpec(), new AlgorithmIdentifier(mySpec.getPreHashIdentifier()));
         }
     }
 
@@ -588,8 +584,8 @@ public class GordianCoreSignatureAlgId {
             final boolean isMT = mySpec.isMT();
             final ASN1ObjectIdentifier myStdId = isMT ? pStdMT : pStd;
             final ASN1ObjectIdentifier myPreHashId = isMT ? pPreHashMT : pPreHash;
-            addToMaps(myStd, mySpec, new AlgorithmIdentifier(myStdId, DERNull.INSTANCE));
-            addToMaps(myPreHash, mySpec, new AlgorithmIdentifier(myPreHashId, DERNull.INSTANCE));
+            addToMaps(myStd, mySpec, new AlgorithmIdentifier(myStdId));
+            addToMaps(myPreHash, mySpec, new AlgorithmIdentifier(myPreHashId));
         }
     }
 
@@ -611,7 +607,7 @@ public class GordianCoreSignatureAlgId {
         for (GordianXMSSSpec mySpec : GordianCoreXMSSSpec.listPossibleSpecs(pDigestType)) {
             final boolean isMT = mySpec.isMT();
             final ASN1ObjectIdentifier myPreHashId = isMT ? pPreHashMT : pPreHash;
-            addToMaps(myPreHash, mySpec, new AlgorithmIdentifier(myPreHashId, DERNull.INSTANCE));
+            addToMaps(myPreHash, mySpec, new AlgorithmIdentifier(myPreHashId));
         }
     }
 
