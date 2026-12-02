@@ -83,8 +83,8 @@ public final class GordianCoreQRUOVSpec
             case QROUV3Q7L10V1100M140SHAKE -> QRUOVParameters.qruov_3_q7_L10_v1100_m140_shake;
             case QROUV5Q127L3V306M105SHAKE -> QRUOVParameters.qruov_5_q127_L3_v306_m105_shake;
             case QROUV5Q31L3V324M114SHAKE -> QRUOVParameters.qruov_5_q31_L3_v324_m114_shake;
-            case QROUV5Q7L10V1490M190SHAKE -> QRUOVParameters.qruov_5_q31_L10_v1120_m120_shake;
-            case QROUV5Q31L10V1120M120SHAKE -> QRUOVParameters.qruov_5_q7_L10_v1490_m190_shake;
+            case QROUV5Q31L10V1120M120SHAKE -> QRUOVParameters.qruov_5_q31_L10_v1120_m120_shake;
+            case QROUV5Q7L10V1490M190SHAKE -> QRUOVParameters.qruov_5_q7_L10_v1490_m190_shake;
             default -> throw new IllegalArgumentException();
         };
     }
@@ -106,8 +106,8 @@ public final class GordianCoreQRUOVSpec
             case QROUV3Q7L10V1100M140SHAKE -> QRUOVParameterSpec.qruov3q7L10v1100m140;
             case QROUV5Q127L3V306M105SHAKE -> QRUOVParameterSpec.qruov5q127L3v306m105;
             case QROUV5Q31L3V324M114SHAKE -> QRUOVParameterSpec.qruov5q31L3v324m114;
-            case QROUV5Q7L10V1490M190SHAKE -> QRUOVParameterSpec.qruov5q31L10v1120m120;
-            case QROUV5Q31L10V1120M120SHAKE -> QRUOVParameterSpec.qruov5q7L10v1490m190;
+            case QROUV5Q31L10V1120M120SHAKE -> QRUOVParameterSpec.qruov5q31L10v1120m120;
+            case QROUV5Q7L10V1490M190SHAKE -> QRUOVParameterSpec.qruov5q7L10v1490m190;
             default -> throw new IllegalArgumentException();
         };
     }
@@ -125,8 +125,8 @@ public final class GordianCoreQRUOVSpec
             case QROUV3Q7L10V1100M140SHAKE -> BCObjectIdentifiers.qruov3q7L10v1100m140;
             case QROUV5Q127L3V306M105SHAKE -> BCObjectIdentifiers.qruov5q127L3v306m105;
             case QROUV5Q31L3V324M114SHAKE -> BCObjectIdentifiers.qruov5q31L3v324m114;
-            case QROUV5Q7L10V1490M190SHAKE -> BCObjectIdentifiers.qruov5q31L10v1120m120;
-            case QROUV5Q31L10V1120M120SHAKE -> BCObjectIdentifiers.qruov5q7L10v1490m190;
+            case QROUV5Q31L10V1120M120SHAKE -> BCObjectIdentifiers.qruov5q31L10v1120m120;
+            case QROUV5Q7L10V1490M190SHAKE -> BCObjectIdentifiers.qruov5q7L10v1490m190;
             default -> throw new IllegalArgumentException();
         };
     }
