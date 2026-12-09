@@ -15,7 +15,7 @@
  * the License.
  */
 
-package io.github.tonywasher.joceanus.moneywise.analysis.zagreus;
+package io.github.tonywasher.joceanus.moneywise.analysis.zagreus.engine;
 
 import io.github.tonywasher.joceanus.moneywise.analysis.atlas.analyse.MoneyWiseXAnalyseState;
 import io.github.tonywasher.joceanus.moneywise.data.basic.MoneyWiseTransaction;
@@ -30,7 +30,7 @@ import java.util.Map;
 /**
  * Transaction Analysis detail.
  */
-public class MoneyWiseXAnalysisTransDetail {
+public class MoneyWiseZAnalyseTransDetail {
     /**
      * The State.
      */
@@ -44,7 +44,7 @@ public class MoneyWiseXAnalysisTransDetail {
     /**
      * The detail map.
      */
-    private final Map<MoneyWiseXAnalysisTransItem, MoneyWiseZAnalysisValuePair> theMap;
+    private final Map<MoneyWiseZAnalyseTransItem, MoneyWiseZAnalysisValuePair> theMap;
 
     /* Is the direction From */
     private boolean isFrom;
@@ -54,11 +54,11 @@ public class MoneyWiseXAnalysisTransDetail {
      *
      * @param pState the state.
      */
-    MoneyWiseXAnalysisTransDetail(final MoneyWiseXAnalyseState pState,
-                                  final MoneyWiseCurrency pReportingCurrency) {
+    MoneyWiseZAnalyseTransDetail(final MoneyWiseXAnalyseState pState,
+                                 final MoneyWiseCurrency pReportingCurrency) {
         theState = pState;
         theCurrency = pReportingCurrency.getCurrency();
-        theMap = new EnumMap<>(MoneyWiseXAnalysisTransItem.class);
+        theMap = new EnumMap<>(MoneyWiseZAnalyseTransItem.class);
     }
 
     /**
@@ -74,14 +74,14 @@ public class MoneyWiseXAnalysisTransDetail {
         isFrom = pTrans.getDirection().isFrom();
 
         /* Access the standard amounts */
-        processAmount(pTrans.getAmount(), MoneyWiseXAnalysisTransItem.ACCOUNTDELTA);
-        processAmount(pTrans.getPartnerAmount(), MoneyWiseXAnalysisTransItem.PARTNERDELTA);
-        processAmount(pTrans.getReturnedCash(), MoneyWiseXAnalysisTransItem.RETURNEDDELTA);
-        processAmount(pTrans.getTaxCredit(), MoneyWiseXAnalysisTransItem.TAXCREDITDELTA);
-        processAmount(pTrans.getEmployerNatIns(), MoneyWiseXAnalysisTransItem.ERNATINSDELTA);
-        processAmount(pTrans.getEmployeeNatIns(), MoneyWiseXAnalysisTransItem.EENATINSDELTA);
-        processAmount(pTrans.getDeemedBenefit(), MoneyWiseXAnalysisTransItem.BENEFITDELTA);
-        processAmount(pTrans.getWithheld(), MoneyWiseXAnalysisTransItem.WITHHELDDELTA);
+        processAmount(pTrans.getAmount(), MoneyWiseZAnalyseTransItem.ACCOUNTDELTA);
+        processAmount(pTrans.getPartnerAmount(), MoneyWiseZAnalyseTransItem.PARTNERDELTA);
+        processAmount(pTrans.getReturnedCash(), MoneyWiseZAnalyseTransItem.RETURNEDDELTA);
+        processAmount(pTrans.getTaxCredit(), MoneyWiseZAnalyseTransItem.TAXCREDITDELTA);
+        processAmount(pTrans.getEmployerNatIns(), MoneyWiseZAnalyseTransItem.ERNATINSDELTA);
+        processAmount(pTrans.getEmployeeNatIns(), MoneyWiseZAnalyseTransItem.EENATINSDELTA);
+        processAmount(pTrans.getDeemedBenefit(), MoneyWiseZAnalyseTransItem.BENEFITDELTA);
+        processAmount(pTrans.getWithheld(), MoneyWiseZAnalyseTransItem.WITHHELDDELTA);
     }
 
     /**
@@ -90,7 +90,7 @@ public class MoneyWiseXAnalysisTransDetail {
      * @param pAmount the amount
      */
     void processAmount(final OceanusMoney pAmount,
-                       final MoneyWiseXAnalysisTransItem pItem) {
+                       final MoneyWiseZAnalyseTransItem pItem) {
         /* If we have a non-zero amount */
         OceanusMoney myAmount = pAmount;
         if (myAmount != null) {
@@ -115,16 +115,16 @@ public class MoneyWiseXAnalysisTransDetail {
      * @param pItem the item
      * @return the reporting item
      */
-    private MoneyWiseXAnalysisTransItem reporting4(final MoneyWiseXAnalysisTransItem pItem) {
+    private MoneyWiseZAnalyseTransItem reporting4(final MoneyWiseZAnalyseTransItem pItem) {
         return switch (pItem) {
-            case ACCOUNTDELTA -> MoneyWiseXAnalysisTransItem.ACCOUNTREPORTING;
-            case PARTNERDELTA -> MoneyWiseXAnalysisTransItem.PARTNERREPORTING;
-            case RETURNEDDELTA -> MoneyWiseXAnalysisTransItem.RETURNEDREPORTING;
-            case TAXCREDITDELTA -> MoneyWiseXAnalysisTransItem.TAXCREDITREPORTING;
-            case ERNATINSDELTA -> MoneyWiseXAnalysisTransItem.ERNATINSDELTA;
-            case EENATINSDELTA -> MoneyWiseXAnalysisTransItem.EENATINSREPORTING;
-            case BENEFITDELTA -> MoneyWiseXAnalysisTransItem.BENEFITREPORTING;
-            case WITHHELDDELTA -> MoneyWiseXAnalysisTransItem.WITHHELDREPORTING;
+            case ACCOUNTDELTA -> MoneyWiseZAnalyseTransItem.ACCOUNTREPORTING;
+            case PARTNERDELTA -> MoneyWiseZAnalyseTransItem.PARTNERREPORTING;
+            case RETURNEDDELTA -> MoneyWiseZAnalyseTransItem.RETURNEDREPORTING;
+            case TAXCREDITDELTA -> MoneyWiseZAnalyseTransItem.TAXCREDITREPORTING;
+            case ERNATINSDELTA -> MoneyWiseZAnalyseTransItem.ERNATINSDELTA;
+            case EENATINSDELTA -> MoneyWiseZAnalyseTransItem.EENATINSREPORTING;
+            case BENEFITDELTA -> MoneyWiseZAnalyseTransItem.BENEFITREPORTING;
+            case WITHHELDDELTA -> MoneyWiseZAnalyseTransItem.WITHHELDREPORTING;
             default -> pItem;
         };
     }

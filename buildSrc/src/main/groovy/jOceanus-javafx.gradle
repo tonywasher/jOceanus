@@ -6,6 +6,6 @@ plugins {
 
 /* javaFX versions */
 javafx {
-    version = "21.0.12"
+    version = "21.0.13"
     modules = [ 'javafx.graphics' ]
 }

@@ -15,12 +15,12 @@
  * the License.
  */
 
-package io.github.tonywasher.joceanus.moneywise.analysis.zagreus;
+package io.github.tonywasher.joceanus.moneywise.analysis.zagreus.engine;
 
 /**
  * Transaction Analysis elements.
  */
-public enum MoneyWiseXAnalysisTransItem {
+public enum MoneyWiseZAnalyseTransItem {
     /**
      * Account Delta Value.
      */

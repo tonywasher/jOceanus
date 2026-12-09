@@ -13,17 +13,17 @@ dependencies {
     api(platform('org.junit:junit-bom:6.1.3'))
 
     constraints {
-        api('org.apache.poi:poi:5.5.1')
-        api('org.openjfx:javafx-web:21.0.12')
+        api('org.apache.poi:poi:6.0.0')
+        api('org.openjfx:javafx-web:21.0.13')
         api('org.jfree:jfreechart:1.5.6')
-        api('org.jsoup:jsoup:1.23.2')
+        api('org.jsoup:jsoup:1.24.1')
         api('org.json:json:20260814')
         api('com.github.javaparser:javaparser-core:3.28.2')
 
-        runtime('com.mysql:mysql-connector-j:26.7.0')
-        runtime('org.mariadb.jdbc:mariadb-java-client:3.5.10')
-        runtime('org.postgresql:postgresql:42.7.13')
-        runtime('com.microsoft.sqlserver:mssql-jdbc:13.6.0.jre11')
+        runtime('com.mysql:mysql-connector-j:26.10.0')
+        runtime('org.mariadb.jdbc:mariadb-java-client:4.0.0')
+        runtime('org.postgresql:postgresql:42.7.15')
+        runtime('com.microsoft.sqlserver:mssql-jdbc:13.6.3.jre11')
         runtime('com.h2database:h2:2.5.252')
     }
 }
